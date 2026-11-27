@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大学教务管理系统 · openGauss 三层架构</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">DB</span>
+      <div>
+        <h1>大学教务管理系统</h1>
+        <p>Docker 封装 · 三层架构 Web 应用 · 后台国产数据库 openGauss</p>
+      </div>
+    </div>
+    <div class="status" id="dbstatus">连接检测中…</div>
+  </header>
+
+  <main>
+    <section class="cards" id="overview">
+      <div class="card"><div class="k">学生总数</div><div class="v" id="stuCount">-</div></div>
+      <div class="card"><div class="k">课程门数</div><div class="v" id="courseCount">-</div></div>
+      <div class="card"><div class="k">成绩记录</div><div class="v" id="scoreCount">-</div></div>
+      <div class="card"><div class="k">数据库</div><div class="v small" id="dbVersion">-</div></div>
+    </section>
+
+    <section class="panel">
+      <h2>学生信息（表示层 → 业务逻辑层 → 数据层）</h2>
+      <table id="stuTable">
+        <thead>
+          <tr><th>学号</th><th>姓名</th><th>性别</th><th>年龄</th><th>院系</th><th>选课数</th><th>平均分</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>课程成绩统计</h2>
+      <table id="courseTable">
+        <thead>
+          <tr><th>课程号</th><th>课程名</th><th>学分</th><th>人数</th><th>平均分</th><th>最高</th><th>最低</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>新增学生（POST /api/students）</h2>
+      <form id="addForm">
+        <input name="sno" placeholder="学号(8位)" maxlength="8" required />
+        <input name="sname" placeholder="姓名" required />
+        <select name="sex"><option>男</option><option>女</option></select>
+        <input name="age" type="number" placeholder="年龄" min="15" max="60" required />
+        <input name="dept" placeholder="院系" required />
+        <button type="submit">提交</button>
+        <span id="addMsg"></span>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="close" id="modalClose">×</button>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>数据库系统原理课程实验34 · 三层架构 Web 应用（Docker 封装） · 后台 openGauss</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+version: "3"
+
+services:
+  # 表示层：Nginx 静态页面 + 反向代理 /api
+  web:
+    image: nginx:alpine
+    container_name: exp34-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+      - ./web/style.css:/usr/share/nginx/html/style.css:ro
+      - ./web/app.js:/usr/share/nginx/html/app.js:ro
+      - ./web/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # 业务逻辑层：Flask REST API（含数据访问层 DAO）
+  app:
+    build: ./app
+    container_name: exp34-app
+    environment:
+      DB_HOST: "192.168.100.31"
+      DB_PORT: "26000"
+      DB_NAME: "appdb"
+      DB_USER: "app"
+      DB_PASS: "app@ustb2020"
+    restart: unless-stopped
